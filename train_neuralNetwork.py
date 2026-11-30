@@ -1,6 +1,8 @@
 import pandas as pd
 import numpy as np
 
+import joblib
+
 from sklearn.model_selection import train_test_split    
 from sklearn.metrics import root_mean_squared_log_error 
 
@@ -11,6 +13,8 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler, FunctionTransfo
 from sklearn.impute import SimpleImputer
 
 from sklearn.neural_network import MLPRegressor
+
+from preprocessing_functions import convert_to_string
 
 # Load the dataset
 train = pd.read_csv("train.csv")
@@ -59,7 +63,7 @@ categorical_pipeline = Pipeline([
     ),
     (
         "convert_to_string",
-        FunctionTransformer(lambda x: x.astype(str))
+        FunctionTransformer(convert_to_string)
     ),
     (
         "onehot",
@@ -136,3 +140,7 @@ results = results.sort_values(
 
 print("\nLargest prediction errors:")
 print(results.head(20))
+
+joblib.dump(model, "neural_network_model.pkl")
+
+print("Model saved as neural_network_model.pkl")
